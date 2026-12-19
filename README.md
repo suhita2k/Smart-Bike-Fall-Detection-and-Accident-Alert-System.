@@ -1,65 +1,134 @@
 # 🚴 Smart Bike Fall Detection and Accident Alert System
 
-### Detect Accidents. Alert Instantly. Save Lives.
+<p align="center">
+  <img src="images/project-banner.png" alt="Smart Bike Accident Alert System" width="100%">
+</p>
 
-An IoT-based smart motorcycle safety system that detects potential bike falls and accidents and automatically sends emergency SMS alerts with GPS location to registered emergency contacts.
+<h2 align="center">Detect Accidents. Alert Instantly. Save Lives.</h2>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Theme-Protecting%20Two--Wheeler%20Riders-2563EB?style=for-the-badge">
+  <img src="https://img.shields.io/badge/ESP32-IoT-0EA5E9?style=for-the-badge&logo=espressif">
+  <img src="https://img.shields.io/badge/GPS-NEO--6M-16A34A?style=for-the-badge">
+  <img src="https://img.shields.io/badge/GSM-SIM800L-F59E0B?style=for-the-badge">
+</p>
 
 ---
 
-## 📌 Project Overview
+## 1. 🎯 THEME AND PROBLEM
 
-Road accidents are a major concern, especially when victims are unable to contact emergency services or inform their family members.
+**Selected Challenge Theme: Protecting Two-Wheeler Riders and Pedestrians**
 
-The **Smart Bike Fall Detection and Accident Alert System** is designed to improve motorcycle safety by automatically identifying potential accident situations and notifying emergency contacts.
+Road accidents are a major concern, especially for two-wheeler riders. During an accident, the rider may become unconscious or unable to contact family members or emergency services.
 
-The system uses an ESP32 microcontroller integrated with an MPU6050 accelerometer and gyroscope sensor to monitor bike movement, tilt angle, and sudden impacts.
+Delayed emergency communication can make it difficult for victims to receive timely assistance.
 
-When a potential accident is detected, the NEO-6M GPS module retrieves the geographical location, and the SIM800L GSM module sends an emergency SMS containing a Google Maps location link to registered contacts.
+### Problem Statement
 
-The main objective is to reduce emergency notification time and help accident victims receive assistance as quickly as possible.
+Traditional motorcycles do not generally have an automatic accident detection and emergency notification system. There is a need for an affordable smart system that can detect potential bike falls and notify emergency contacts with location information.
 
-## 🎯 Objectives
+### Our Goal
 
-- Detect potential motorcycle falls and accidents automatically.
-- Monitor bike movement and tilt using an MPU6050 sensor.
-- Obtain geographical coordinates using GPS.
-- Send emergency SMS notifications using GSM technology.
-- Share the accident location through a Google Maps link.
-- Improve road safety through IoT-based technology.
+To develop an IoT-based motorcycle safety system that detects potential accidents and automatically sends emergency alerts with GPS location information.
 
-## ✨ Key Features
+---
 
-- **Accident Detection:** Detects sudden impact and significant bike tilt.
-- **GPS Tracking:** Retrieves latitude and longitude using the NEO-6M GPS module.
-- **Emergency SMS:** Sends accident notifications through the SIM800L GSM module.
-- **Location Sharing:** Includes a Google Maps link in the emergency message.
-- **Automatic Operation:** Works without requiring manual emergency calls.
-- **ESP32 Integration:** Uses a single microcontroller to coordinate all modules.
+## 2. 💡 SOLUTION OVERVIEW
 
-## 🛠️ Hardware Components
+The **Smart Bike Fall Detection and Accident Alert System** is an IoT-based safety solution developed using an ESP32 microcontroller.
 
-| Component | Purpose |
+The system integrates an MPU6050 accelerometer and gyroscope sensor to monitor bike movement, acceleration and tilt.
+
+When a potential accident is detected, the NEO-6M GPS module retrieves the geographical coordinates, and the SIM800L GSM module sends an emergency SMS containing a Google Maps location link to registered emergency contacts.
+
+### Key Features
+
+- Automatic potential accident detection.
+- Continuous movement and tilt monitoring.
+- GPS-based location retrieval.
+- Emergency SMS notification.
+- Google Maps location sharing.
+- ESP32-based embedded system.
+- Automatic notification to registered contacts.
+
+### Hardware Components
+
+| Component | Function |
 |---|---|
 | ESP32 DevKit | Main microcontroller |
 | MPU6050 | Accelerometer and gyroscope |
 | NEO-6M GPS | Location tracking |
-| SIM800L GSM | Emergency SMS communication |
+| SIM800L GSM | Emergency SMS |
 | 18650 Battery | Power supply |
-| LM2596 Buck Converter | Voltage regulation |
-| Connecting Wires | Hardware connections |
-| SIM Card | GSM communication |
+| LM2596 | Voltage regulation |
 
-## 💻 Software Requirements
+---
 
-- Arduino IDE
-- ESP32 Board Package
-- TinyGPSPlus Library
-- Wire Library (included with Arduino ESP32 core)
-- C++ / Arduino Programming
+## 3. ⚙️ HOW IT WORKS
 
-## 🔌 Circuit Connections
+### System Architecture
 
-### 1. ESP32 with MPU6050
+```text
+         SMART BIKE
+              |
+              v
+        MPU6050 SENSOR
+      (Acceleration / Tilt)
+              |
+              v
+            ESP32
+              |
+      ACCIDENT DETECTION
+              |
+              v
+          GPS MODULE
+           NEO-6M
+              |
+      LOCATION RETRIEVAL
+              |
+              v
+          GSM MODULE
+           SIM800L
+              |
+              v
+        EMERGENCY SMS
+              |
+              v
+      REGISTERED CONTACTS
+              |
+              v
+       GOOGLE MAPS LINK
+```
+
+### Working Process
+
+**Step 1 – System Initialization**
+
+The ESP32 initializes the MPU6050, GPS and GSM modules.
+
+**Step 2 – Motion Monitoring**
+
+The MPU6050 continuously monitors acceleration and bike orientation.
+
+**Step 3 – Accident Detection**
+
+The ESP32 analyzes sensor readings and checks for sudden impact and significant tilt using predefined threshold values.
+
+**Step 4 – GPS Location Retrieval**
+
+When a potential accident is detected, the NEO-6M GPS module retrieves the geographical coordinates.
+
+**Step 5 – Emergency Notification**
+
+The SIM800L GSM module sends an emergency SMS to the registered contact number.
+
+**Step 6 – Location Sharing**
+
+The emergency message includes a Google Maps link containing the retrieved latitude and longitude.
+
+### Circuit Connections
+
+**MPU6050 to ESP32**
 
 | MPU6050 | ESP32 |
 |---|---|
@@ -68,227 +137,211 @@ The main objective is to reduce emergency notification time and help accident vi
 | SDA | GPIO 21 |
 | SCL | GPIO 22 |
 
-### 2. ESP32 with NEO-6M GPS
+**NEO-6M GPS to ESP32**
 
-| GPS Module | ESP32 |
+| GPS | ESP32 |
 |---|---|
-| VCC | Suitable module supply |
-| GND | GND |
 | TX | GPIO 16 |
-| RX | GPIO 17 (optional) |
+| RX | GPIO 17 |
+| GND | Common GND |
+| VCC | Suitable module supply |
 
-### 3. ESP32 with SIM800L
+**SIM800L to ESP32**
 
 | SIM800L | ESP32 |
 |---|---|
-| VCC | External regulated 4.0V supply |
-| GND | Common GND |
 | TXD | GPIO 26 |
 | RXD | GPIO 27 |
+| GND | Common GND |
+| VCC | External regulated 4.0V supply |
 
-**Important Power Considerations:**
+> ⚠️ **Power Warning:** SIM800L requires a stable power supply capable of handling approximately 2A peak current. Never connect it directly to the ESP32 3.3V output. Ensure common ground and compatible UART signal levels.
 
-- SIM800L requires a stable supply around 4.0V and can draw approximately 2A peak current.
-- Do not power SIM800L directly from the ESP32 3.3V pin.
-- Connect all module grounds together.
-- Ensure suitable voltage-level compatibility for UART connections.
-- Verify your SIM card supports an available 2G GSM network before testing.
+---
 
-## ⚙️ Working Principle
+## 4. 🚀 SETUP AND RUN
 
-The system operates through the following steps:
+### Software Requirements
 
-**Step 1 – System Initialization**
+- Arduino IDE
+- ESP32 Board Package
+- TinyGPSPlus Library
+- Arduino C++
+- USB Cable
 
-The ESP32 initializes the MPU6050, GPS, and GSM modules.
+### Installation Steps
 
-**Step 2 – Motion Monitoring**
-
-The MPU6050 continuously measures acceleration and bike orientation.
-
-**Step 3 – Accident Detection**
-
-The system checks for sudden impact and significant tilt to identify a potential accident.
-
-**Step 4 – GPS Location Retrieval**
-
-Once a potential accident is detected, the NEO-6M GPS module retrieves the current geographical coordinates.
-
-**Step 5 – Emergency Notification**
-
-The ESP32 communicates with the SIM800L GSM module and sends an emergency SMS to the registered contact number.
-
-**Step 6 – Location Sharing**
-
-The SMS contains a Google Maps link so emergency contacts can view the reported accident location.
-
-## 🔄 System Architecture
-
-```text
-       SMART BIKE
-           |
-           v
-      MPU6050 SENSOR
-           |
-           v
-         ESP32
-           |
-     Accident Detection
-           |
-           v
-       GPS MODULE
-        NEO-6M
-           |
-     Get Coordinates
-           |
-           v
-       GSM MODULE
-        SIM800L
-           |
-           v
-    EMERGENCY SMS
-           |
-           v
-  REGISTERED CONTACTS
-           |
-           v
-   GOOGLE MAPS LOCATION
-```
-
-## 📩 Sample Emergency SMS
-
-```text
-EMERGENCY ALERT!
-
-Possible bike accident detected.
-
-Location:
-https://maps.google.com/?q=10.9601,78.0766
-```
-
-*Note: The coordinates above are illustrative.*
-
-## 🚀 Installation and Setup
-
-### Step 1: Install Arduino IDE
-
-Download Arduino IDE:
+**Step 1:** Download Arduino IDE.
 
 https://www.arduino.cc/en/software
 
-### Step 2: Configure ESP32
+**Step 2:** Install the ESP32 board package.
 
-1. Open Arduino IDE.
-2. Install the ESP32 board package.
-3. Select your ESP32 development board.
-4. Select the correct COM port.
+**Step 3:** Open Arduino IDE Library Manager and install:
 
-### Step 3: Install Required Library
+`TinyGPSPlus by Mikal Hart`
 
-Open Library Manager and search for:
+**Step 4:** Connect the hardware according to the circuit connections.
 
-```text
-TinyGPSPlus
-```
-
-Install the library by Mikal Hart.
-
-### Step 4: Connect Hardware
-
-Connect the MPU6050, NEO-6M GPS, and SIM800L modules according to the circuit connection tables.
-
-### Step 5: Configure Emergency Number
-
-Open the Arduino source code and replace:
+**Step 5:** Configure the emergency contact number in the Arduino program.
 
 ```cpp
 String emergencyNumber = "+91XXXXXXXXXX";
 ```
 
-with the intended emergency contact number.
+Replace the placeholder with the intended emergency contact number.
 
-### Step 6: Upload the Program
+**Step 6:** Upload the program to ESP32.
 
-1. Connect ESP32 to your computer.
-2. Open the project `.ino` file.
-3. Select the ESP32 board and COM port.
-4. Click Upload.
-5. Open Serial Monitor at 115200 baud.
+**Step 7:** Open Serial Monitor at 115200 baud.
 
-### Step 7: Test the System
+**Step 8:** Verify the MPU6050, GPS and GSM modules individually before integrated testing.
 
-Verify each module separately before conducting integrated accident-detection tests.
+---
 
-## 🧪 Testing
+## 5. 🔩 DATA OR COMPONENTS AND COST
 
-| Test | Expected Result |
+### Bill of Materials
+
+| Component | Quantity | Estimated Cost |
+|---|---:|---:|
+| ESP32 DevKit | 1 | ₹450 |
+| MPU6050 | 1 | ₹150 |
+| NEO-6M GPS | 1 | ₹350 |
+| SIM800L GSM | 1 | ₹450 |
+| 18650 Battery | 1 | ₹150 |
+| LM2596 Buck Converter | 1 | ₹100 |
+| Connecting Wires | 1 Set | ₹100 |
+| SIM / Recharge Allowance | 1 | ₹100 |
+| **Total Estimated Cost** | | **₹1,850** |
+
+*Note: These are approximate estimates. Actual prices may vary depending on suppliers and component availability.*
+
+### Data Collected
+
+| Module | Data |
 |---|---|
-| MPU6050 initialization | Sensor detected |
-| GPS initialization | GPS data received |
-| GSM initialization | SIM800L responds to AT commands |
-| Normal bike movement | No emergency alert |
-| Simulated impact and tilt | Potential accident detected |
-| GPS fix | Coordinates retrieved |
-| GSM communication | Emergency SMS delivered |
+| MPU6050 | Acceleration and orientation |
+| NEO-6M | Latitude and longitude |
+| SIM800L | GSM communication status |
+| ESP32 | Sensor processing and control |
 
-## ⚠️ Limitations
+The current prototype uses sensor readings and predefined threshold-based accident detection.
 
-- GPS location may take time to become available, especially indoors.
-- GSM communication depends on network availability and SIM compatibility.
-- The current prototype uses threshold-based accident detection.
-- Normal riding conditions may sometimes trigger false alerts.
+---
+
+## 6. 📊 RESULTS AND TESTING
+
+### Testing Procedure
+
+| Test Case | Expected Result |
+|---|---|
+| MPU6050 Initialization | Sensor detected |
+| GPS Communication | GPS data received |
+| GSM Communication | AT command response |
+| Normal Bike Movement | No emergency alert |
+| Simulated Impact and Tilt | Potential accident detected |
+| GPS Location Retrieval | Coordinates obtained |
+| SMS Notification | Emergency message delivered |
+
+### Sample Emergency SMS
+
+```text
+🚨 EMERGENCY ALERT!
+
+Possible bike accident detected.
+
+Location:
+
+https://maps.google.com/?q=LATITUDE,LONGITUDE
+```
+
+*The coordinates above are placeholders.*
+
+### Limitations
+
+- GPS reception may be weak indoors.
+- GSM communication depends on network availability.
+- Threshold-based detection may generate false alerts.
+- Detection accuracy requires further calibration.
 - The prototype is not a certified emergency safety device.
 
-## 🔮 Future Enhancements
+---
 
-- Add an accident cancellation button to prevent false alerts.
-- Implement machine learning for improved accident classification.
-- Integrate a mobile application for real-time monitoring.
-- Add cloud-based accident data storage.
-- Include live GPS tracking.
-- Add automatic emergency calling.
-- Improve detection accuracy using additional sensor data.
+## 7. 🎥 DEMO AND PITCH LINKS
 
-## 🌍 Applications
+### Project Demonstration
 
-- Motorcycle accident detection.
-- Smart transportation systems.
-- Road safety monitoring.
-- Personal vehicle safety.
-- Emergency notification systems.
-- IoT-based vehicle monitoring.
+| Resource | Link |
+|---|---|
+| Project Demo Video | Add Google Drive Video Link |
+| Pitch Deck | Add PDF / PPT Link |
+| Circuit Diagram | Add Circuit Diagram Link |
+| Complete Project ZIP | Add Google Drive ZIP Link |
 
-## 🏁 Conclusion
+### Demo Video Structure
 
-The Smart Bike Fall Detection and Accident Alert System provides an IoT-based approach to motorcycle accident detection and emergency communication.
+- **First 20 Seconds:** Explain the road safety problem.
+- **Next 70 Seconds:** Demonstrate the working hardware and accident detection.
+- **Last 30 Seconds:** Show emergency SMS and GPS location sharing.
 
-By combining ESP32, MPU6050, GPS, and GSM technologies, the project aims to automatically identify potential accident situations and share location information with emergency contacts.
+**Maximum video duration: 2 minutes.**
 
-This project demonstrates how embedded systems and IoT technologies can contribute to safer transportation and faster emergency assistance.
+---
 
-## 👩‍💻 Technologies Used
+## 8. 👩‍💻 TEAM
+
+### Project Team and Contributions
+
+| Team Member | Role | Contributions |
+
+| **Swetha S** | Team Leader & Project Coordinator | Project planning, team coordination, problem identification and overall project management. |
+| **Suhita D** | Hardware Integration & Testing | Hardware component connections, circuit assembly, sensor integration and prototype testing. |
+| **Sowmiya V** | Research & Documentation | Research, technical documentation, project report preparation and presentation design. |
+| **Jothshana K** | Embedded System & IoT Developer | ESP32 programming, MPU6050 integration, GPS and GSM communication, accident detection logic and system integration. |
+
+
+### Technologies Used
 
 - ESP32
 - Embedded C / C++
 - Arduino IDE
-- IoT
+- IoT Technology
 - GPS Technology
 - GSM Communication
 - MPU6050 Sensor
 
-## 👥 Project Team
+---
 
-- Swetha S
-- Suhita D
-- Sowmiya V
-- Jothshana K
+## 🔮 FUTURE ENHANCEMENTS
 
-## 📜 License
-
-This project is intended for educational and research purposes. You may use, modify, and improve the source code with appropriate attribution.
+- Machine learning-based accident classification.
+- Mobile application integration.
+- Real-time GPS tracking.
+- Cloud-based accident data storage.
+- Emergency cancellation button.
+- Automatic emergency calling.
+- Improved detection accuracy.
 
 ---
 
-⭐ If you find this project interesting, consider giving this repository a star!
+## 🏁 CONCLUSION
 
-**Developed with the aim of making roads safer through smart technology.**
+The Smart Bike Fall Detection and Accident Alert System demonstrates how IoT and embedded technologies can improve motorcycle safety.
+
+By integrating ESP32, MPU6050, GPS and GSM modules, the system aims to detect potential accidents and automatically notify emergency contacts with location information.
+
+This project provides an affordable proof of concept for intelligent accident detection and emergency communication.
+
+---
+
+<p align="center">
+  <h2>🚦 DETECT ACCIDENTS. ALERT INSTANTLY. SAVE LIVES.</h2>
+  <b>Smart Technology for a Safer Ride.</b>
+</p>
+
+<p align="center">
+  ⭐ If you like this project, please star our repository!
+</p>
+
+**Developed for the challenge theme: Protecting Two-Wheeler Riders and Pedestrians.**
