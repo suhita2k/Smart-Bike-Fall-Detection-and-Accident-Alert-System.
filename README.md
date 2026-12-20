@@ -295,8 +295,8 @@ https://maps.google.com/?q=LATITUDE,LONGITUDE
 
 | Team Member | Role | Contributions |
 
-| **Swetha S** | Team Leader & Project Coordinator | Project planning, team coordination, problem identification and overall project management. |
-| **Suhita D** | Hardware Integration & Testing | Hardware component connections, circuit assembly, sensor integration and prototype testing. |
+| **Suhita D** | Team Leader & Project Coordinator | Project planning, team coordination, problem identification and overall project management. |
+| **Swetha S** | Hardware Integration & Testing | Hardware component connections, circuit assembly, sensor integration and prototype testing. |
 | **Sowmiya V** | Research & Documentation | Research, technical documentation, project report preparation and presentation design. |
 | **Jothshana K** | Embedded System & IoT Developer | ESP32 programming, MPU6050 integration, GPS and GSM communication, accident detection logic and system integration. |
 
